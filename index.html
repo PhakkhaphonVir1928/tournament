@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทัวร์นาเมนต์แห่งความเหลื่อมล้ำ</title>
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --bg-grad: #efe9dc;
+      --panel: #fffdf9;
+      --panel-2: #f7f2e7;
+      --input-bg: #fcfaf5;
+      --border: #dfd5c3;
+      --border-strong: #cbbba0;
+      --text: #2b231a;
+      --muted: #6e6253;
+      --accent: #2e8b57;
+      --accent-soft: rgba(46, 139, 87, 0.14);
+      --dps: #c86428;
+      --dps-soft: rgba(200, 100, 40, 0.14);
+      --sup: #277da1;
+      --sup-soft: rgba(39, 125, 161, 0.14);
+      --gold: #c79316;
+      --gold-soft: rgba(212, 165, 36, 0.18);
+      --danger: #c94a4a;
+      --pin: #6b46c1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad) 0%, var(--bg) 45%, #f9f6f0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(74, 58, 38, 0.06);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #e8e0cf;
+      border-color: #b8a587;
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #257548;
+    }
+
+    .btn.spin-btn {
+      background: linear-gradient(135deg, #c79316, #b07d0a);
+      color: #fffdf9;
+      border-color: #b07d0a;
+    }
+
+    .btn.spin-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn.shuffle-btn {
+      background: #efe6d5;
+      color: #4a371c;
+      border-color: #bfa67e;
+    }
+
+    .btn.shuffle-btn:hover {
+      background: #e4d7be;
+    }
+
+    .btn.pin-btn {
+      background: #f3ecff;
+      color: #4c2896;
+      border-color: #b79ced;
+    }
+
+    .btn.pin-btn.pinned {
+      background: var(--pin);
+      color: #ffffff;
+      border-color: var(--pin);
+    }
+
+    .btn.loop-btn {
+      background: #fff4e5;
+      color: #8a4b08;
+      border-color: #e2b074;
+    }
+
+    .btn.loop-btn.looping {
+      background: #d96b27;
+      color: #ffffff;
+      border-color: #b85314;
+    }
+
+    .btn.danger {
+      background: rgba(201, 74, 74, 0.1);
+      border-color: rgba(201, 74, 74, 0.35);
+      color: #9e2d2d;
+    }
+
+    .btn.danger:hover {
+      background: rgba(201, 74, 74, 0.18);
+    }
+
+    .btn.small {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Page 1: Setup */
+    .setup-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(74, 58, 38, 0.05);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(74, 58, 38, 0.05);
+    }
+
+    .box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .box-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.player { background: var(--accent); }
+    .dot.dps { background: var(--dps); }
+    .dot.sup { background: var(--sup); }
+
+    .badge-count {
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select option {
+      background: #fffdf9;
+      color: #2b231a;
+      font-weight: 600;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #8c6d46;
+      box-shadow: 0 0 0 2px rgba(140, 109, 70, 0.16);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .item-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    .item-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .remove-btn:hover {
+      color: #9e2d2d;
+      background: rgba(201, 74, 74, 0.14);
+    }
+
+    .empty-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 22px 12px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--input-bg);
+    }
+
+    /* Page 3: Triple Wheel Spinner */
+    .wheel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(74, 58, 38, 0.05);
+    }
+
+    .wheel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .wheel-grid.two-wheel-mode {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .wheel-card.hidden-wheel {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .wheel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wheel-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(74, 58, 38, 0.06);
+    }
+
+    .wheel-card-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wheel-actions-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 356px;
+      height: 356px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 28px solid var(--danger);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+    }
+
+    canvas.wheel-canvas {
+      width: 344px;
+      height: 344px;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 5px solid var(--border-strong);
+      background: var(--panel-2);
+      box-shadow: 0 8px 24px rgba(74, 58, 38, 0.14);
+      transform: none;
+      transition: none;
+    }
+
+    canvas.wheel-canvas.suspense {
+      border-color: #c79316;
+      box-shadow: 0 0 0 3px rgba(199, 147, 22, 0.16), 0 8px 24px rgba(74, 58, 38, 0.14);
+    }
+
+    .wheel-result-box {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .wheel-result-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .wheel-result-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+      height: 28px;
+      line-height: 28px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .triple-summary-bar {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(74, 58, 38, 0.06);
+    }
+
+    .triple-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pool-info-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 35, 26, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 2px solid var(--border-strong);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 22px 48px rgba(43, 35, 26, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .result-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .result-showcase.duo-mode {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 600px) {
+      .result-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .showcase-card {
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 88px;
+    }
+
+    .showcase-card.player-box {
+      background: #e9f6ee;
+      border-color: #469b6b;
+    }
+
+    .showcase-card.dps-box {
+      background: #fff3ea;
+      border-color: #d97736;
+    }
+
+    .showcase-card.sup-box {
+      background: #ebf6fc;
+      border-color: #368eb5;
+    }
+
+    .showcase-role {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .showcase-card.player-box .showcase-role { color: #195936; }
+    .showcase-card.dps-box .showcase-role { color: #8c3d10; }
+    .showcase-card.sup-box .showcase-role { color: #174f69; }
+
+    .showcase-name {
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .showcase-card.player-box .showcase-name { color: #103d24; }
+    .showcase-card.dps-box .showcase-name { color: #5c2405; }
+    .showcase-card.sup-box .showcase-name { color: #0d3447; }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .modal-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Page 2: Bracket */
+    .bracket-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(74, 58, 38, 0.05);
+    }
+
+    .bracket-controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inline-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .inline-field select {
+      width: auto;
+      padding: 6px 10px;
+    }
+
+    .ascending-bracket {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .champion-box {
+      background: linear-gradient(180deg, #fff9e6 0%, #fffdf9 100%);
+      border: 2px solid #d4a024;
+      border-radius: 18px;
+      padding: 16px 28px;
+      text-align: center;
+      min-width: 280px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(199, 147, 22, 0.14);
+    }
+
+    .champion-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #a67608;
+      text-transform: uppercase;
+    }
+
+    .champion-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #3b2a08;
+    }
+
+    .champion-picks {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .round-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .round-section:not(:last-child)::after {
+      content: "↑";
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #8c7a62;
+      margin-top: 2px;
+    }
+
+    .round-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(74, 58, 38, 0.05);
+    }
+
+    .matches-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: safe center;
+      align-items: stretch;
+      gap: 14px;
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 6px 12px;
+    }
+
+    .match-card {
+      --pair-color: #2b7a9b;
+      --pair-bg: #eef7fb;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--pair-color);
+      border-radius: 15px;
+      padding: 12px;
+      flex: 0 0 340px;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(74, 58, 38, 0.07);
+    }
+
+    .match-card.pair-0 { --pair-color: #2b7a9b; --pair-bg: #eef7fb; }
+    .match-card.pair-1 { --pair-color: #7c58a5; --pair-bg: #f5effb; }
+    .match-card.pair-2 { --pair-color: #b8567c; --pair-bg: #fdf0f5; }
+    .match-card.pair-3 { --pair-color: #2a8376; --pair-bg: #edf8f6; }
+    .match-card.pair-4 { --pair-color: #b57c1e; --pair-bg: #fcf6e8; }
+    .match-card.pair-5 { --pair-color: #b54e5e; --pair-bg: #fdf0f2; }
+    .match-card.pair-6 { --pair-color: #4c63a6; --pair-bg: #f0f3fc; }
+    .match-card.pair-7 { --pair-color: #3a7d44; --pair-bg: #eff8f0; }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--pair-color);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .format-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--pair-bg);
+      border: 1px solid color-mix(in srgb, var(--pair-color) 35%, transparent);
+      color: var(--text);
+    }
+
+    .match-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .player-slot {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .player-slot.side-p1 .player-select,
+    .player-slot.side-p1 .locked-name {
+      border-color: #79b4cf;
+      background: #eaf5fa;
+      color: #164961;
+    }
+
+    .player-slot.side-p2 .player-select,
+    .player-slot.side-p2 .locked-name {
+      border-color: #d696ae;
+      background: #fceef3;
+      color: #69233d;
+    }
+
+    .player-slot.winner {
+      border-color: #469b6b;
+      background: #e9f6ee;
+      box-shadow: inset 0 0 0 1px rgba(46, 139, 87, 0.25);
+    }
+
+    .player-slot.winner .player-select,
+    .player-slot.winner .locked-name {
+      border-color: #368859;
+      background: #d7efe0;
+      color: #185332;
+      font-weight: 800;
+    }
+
+    .player-select {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 7px;
+    }
+
+    .locked-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .char-selects {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .char-selects select.dps-select {
+      font-size: 0.78rem;
+      padding: 5px 6px;
+      border-color: #dfb08c;
+      background: #fff7f0;
+      color: #6e3512;
+      font-weight: 600;
+    }
+
+    .char-selects select.sup-select {
+      font-size: 0.78rem;
+      padding: 5px 6px;
+      border-color: #9ec5da;
+      background: #f1f8fc;
+      color: #174c66;
+      font-weight: 600;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px;
+    }
+
+    .score-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .score-input {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.02rem !important;
+      padding: 5px 6px !important;
+      background: #ffffff !important;
+      color: #241c13 !important;
+      border-color: #bfa988 !important;
+    }
+
+    .winner-banner {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+      color: #195936;
+      background: #e3f4ea;
+      border: 1px solid #8ac7a5;
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+
+    .winner-banner:empty {
+      display: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill.player {
+      background: var(--accent-soft);
+      color: #195936;
+      border: 1px solid #8ac7a5;
+    }
+
+    .pill.dps {
+      background: #fff2e8;
+      color: #7c3510;
+      border: 1px solid #e0b08b;
+    }
+
+    .pill.sup {
+      background: #edf7fc;
+      color: #174c66;
+      border: 1px solid #9cc4d9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>ทัวร์นาเมนต์แห่งความเหลื่อมล้ำ</h1>
+        <p>ตั้งค่าคนแข่งและตัวละคร • สุ่ม 3 กงล้อส่งลงสายแข่ง • ตัดตัวละครตามรอบไม่ซ้ำข้ามรอบ</p>
+      </div>
+      <nav class="nav-tabs">
+        <button class="btn active" id="tabSetup" onclick="switchPage('setup')">1. ตั้งค่าคนแข่ง &amp; ตัวละคร</button>
+        <button class="btn" id="tabBracket" onclick="switchPage('bracket')">2. หน้าสายแข่ง</button>
+        <button class="btn" id="tabWheels" onclick="switchPage('wheels')">3. หน้าสุ่ม 3 กงล้อ</button>
+      </nav>
+    </header>
+
+    <!-- PAGE 1: SETUP -->
+    <section id="pageSetup" class="page active">
+      <div class="setup-toolbar">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+          <div class="inline-field">
+            <span>จำนวนสายแข่งรอบแรก:</span>
+            <select id="bracketSizeSelect" onchange="changeBracketSize(Number(this.value))">
+              <option value="2">2 คน (1 คู่ — ชิงแชมป์ 3 ใน 5)</option>
+              <option value="4" selected>4 คน (2 คู่)</option>
+              <option value="8">8 คน (4 คู่)</option>
+              <option value="16">16 คน (8 คู่)</option>
+            </select>
+          </div>
+          <div class="inline-field">
+            <span>รอบที่ใช้คัดออกตัวละคร:</span>
+            <select id="setupRoundPoolSelect" onchange="changeActiveWheelRound(Number(this.value))"></select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn danger" onclick="clearAllLists()">ล้างทั้งหมด</button>
+          <button class="btn" onclick="switchPage('wheels')">ไปหน้าสุ่ม 3 กงล้อ</button>
+          <button class="btn primary" onclick="switchPage('bracket')">ไปหน้าสายแข่ง →</button>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Players -->
+        <div class="card-box">
+          <div class="box-header">
+            <div class="box-title"><span class="dot player"></span>รายชื่อผู้เข้าแข่งขัน</div>
+            <span class="badge-count" id="countPlayers">0 รายการ</span>
+          </div>
+          <div class="add-row">
+            <input type="text" id="inputPlayer" placeholder="พิมพ์ชื่อผู้เข้าแข่งขัน..." onkeydown="handleEnter(event, 'players')" />
+            <button class="btn primary small" onclick="addSingle('players')">+ เพิ่ม</button>
+          </div>
+          <div class="item-list" id="listPlayers"></div>
+          <textarea id="bulkPlayers" placeholder="วางรายชื่อผู้เข้าแข่งขันหลายบรรทัด (1 ชื่อต่อ 1 บรรทัด)..."></textarea>
+          <button class="btn small" onclick="addBulk('players')">นำเข้าจากหลายบรรทัด</button>
+        </div>
+
+        <!-- DPS -->
+        <div class="card-box">
+          <div class="box-header">
+            <div class="box-title"><span class="dot dps"></span>ตัวละครสายดาเมจ (DPS)</div>
+            <span class="badge-count" id="countDps">0 ตัว</span>
+          </div>
+          <div class="pool-info-note" id="setupPoolNoteDps"></div>
+          <div class="add-row">
+            <input type="text" id="inputDps" placeholder="พิมพ์ชื่อตัวละครดาเมจ..." onkeydown="handleEnter(event, 'dps')" />
+            <button class="btn primary small" onclick="addSingle('dps')">+ เพิ่ม</button>
+          </div>
+          <div class="item-list" id="listDps"></div>
+          <textarea id="bulkDps" placeholder="วางรายชื่อตัวละครดาเมจหลายบรรทัด (1 ชื่อต่อ 1 บรรทัด)..."></textarea>
+          <button class="btn small" onclick="addBulk('dps')">นำเข้าจากหลายบรรทัด</button>
+        </div>
+
+        <!-- Support -->
+        <div class="card-box">
+          <div class="box-header">
+            <div class="box-title"><span class="dot sup"></span>ตัวละครสายซัพพอร์ต (Support)</div>
+            <span class="badge-count" id="countSup">0 ตัว</span>
+          </div>
+          <div class="pool-info-note" id="setupPoolNoteSup"></div>
+          <div class="add-row">
+            <input type="text" id="inputSup" placeholder="พิมพ์ชื่อตัวละครซัพพอร์ต..." onkeydown="handleEnter(event, 'sup')" />
+            <button class="btn primary small" onclick="addSingle('sup')">+ เพิ่ม</button>
+          </div>
+          <div class="item-list" id="listSup"></div>
+          <textarea id="bulkSup" placeholder="วางรายชื่อตัวละครซัพพอร์ตหลายบรรทัด (1 ชื่อต่อ 1 บรรทัด)..."></textarea>
+          <button class="btn small" onclick="addBulk('sup')">นำเข้าจากหลายบรรทัด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: BRACKET -->
+    <section id="pageBracket" class="page">
+      <div class="bracket-toolbar">
+        <div class="bracket-controls-left">
+          <button class="btn small" onclick="switchPage('setup')">← กลับไปตั้งค่า</button>
+          <button class="btn small spin-btn" onclick="switchPage('wheels')">🎡 ไปหน้าสุ่ม 3 กงล้อ</button>
+          <div class="inline-field">
+            <span>ขนาดสาย:</span>
+            <select id="bracketSizeSelect2" onchange="changeBracketSize(Number(this.value))">
+              <option value="2">2 คน</option>
+              <option value="4" selected>4 คน</option>
+              <option value="8">8 คน</option>
+              <option value="16">16 คน</option>
+            </select>
+          </div>
+          <div class="inline-field">
+            <span>ชนะรอบแรก:</span>
+            <select id="autoAdvanceSelect" onchange="changeAutoAdvanceRound1(this.value === 'auto')">
+              <option value="auto" selected>ใส่ชื่ออัตโนมัติ (Auto)</option>
+              <option value="manual">ไม่ใส่ชื่ออัตโนมัติ (Manual)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn danger small" onclick="resetMatchResults()">รีเซ็ตแต้มและผลแข่งทั้งหมด</button>
+      </div>
+
+      <div class="ascending-bracket" id="bracketRoot"></div>
+    </section>
+
+    <!-- PAGE 3: TRIPLE WHEEL SPINNER -->
+    <section id="pageWheels" class="page">
+      <div class="wheel-toolbar">
+        <div class="bracket-controls-left">
+          <button class="btn small" onclick="switchPage('setup')">← กลับไปตั้งค่า</button>
+          <button class="btn small" onclick="switchPage('bracket')">ไปหน้าสายแข่ง →</button>
+          <div class="inline-field">
+            <span>รอบการสุ่ม:</span>
+            <select id="wheelRoundSelect" onchange="changeActiveWheelRound(Number(this.value))"></select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <div class="inline-field">
+            <span>โหมดสุ่ม:</span>
+            <select id="wheelModeSelect" onchange="changeWheelMode(this.value)">
+              <option value="triple" selected>3 กงล้อ (ผู้แข่ง + ดาเมจ + ซัพ)</option>
+              <option value="duo">2 กงล้อ (ดาเมจ + ซัพ)</option>
+            </select>
+          </div>
+          <div class="inline-field" id="duoPlayerTargetWrap" style="display: none;">
+            <span>ผู้เล่นที่จะรับตัว:</span>
+            <select id="duoPlayerSelect" onchange="changeDuoTargetPlayer(this.value)"></select>
+          </div>
+          <button class="btn shuffle-btn" id="shuffleAllBtn" onclick="shuffleAllWheels()">🔀 สลับลำดับก่อนสุ่ม</button>
+          <button class="btn spin-btn" id="spinAllBtn" onclick="spinAllWheels()">หมุนพร้อมกัน 2 กงล้อ</button>
+          <button class="btn primary" id="openAssignModalBtn" onclick="openAssignModal()">เลือกตำแหน่งลงสายแข่ง</button>
+        </div>
+      </div>
+
+      <div class="wheel-grid" id="wheelGrid">
+        <!-- Wheel 1: Players -->
+        <div class="wheel-card" id="wheelCardPlayers">
+          <div class="wheel-card-head">
+            <div class="box-title"><span class="dot player"></span>กงล้อผู้เข้าแข่งขัน</div>
+            <button class="btn small" id="spinBtnPlayers" onclick="spinSingleWheel('players')">หมุนผู้แข่ง</button>
+          </div>
+          <div class="wheel-actions-row">
+            <button class="btn shuffle-btn small" id="shuffleBtnPlayers" onclick="shuffleSingleWheel('players')">🔀 สลับลำดับ</button>
+            <button class="btn pin-btn small" id="pinRound2Btn" onclick="toggleRound2WinnerPin()">📌 ปักหมุดผู้ชนะรอบ 1</button>
+            <button class="btn loop-btn small" id="loopBtnPlayers" onclick="toggleContinuousWheel('players')">🔁 ล้อมข้อหมุนตลอด</button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="canvasPlayers" class="wheel-canvas" width="344" height="344"></canvas>
+          </div>
+          <div class="wheel-result-box">
+            <div class="wheel-result-label">ผลผู้เข้าแข่งขัน</div>
+            <div class="wheel-result-value" id="resultPlayers">— ยังไม่ได้สุ่ม —</div>
+            <div class="pool-info-note" id="wheelCountPlayers"></div>
+          </div>
+        </div>
+
+        <!-- Wheel 2: DPS -->
+        <div class="wheel-card" id="wheelCardDps">
+          <div class="wheel-card-head">
+            <div class="box-title"><span class="dot dps"></span>กงล้อสายดาเมจ (DPS)</div>
+            <button class="btn small" id="spinBtnDps" onclick="spinSingleWheel('dps')">หมุนดาเมจ</button>
+          </div>
+          <div class="wheel-actions-row">
+            <button class="btn shuffle-btn small" id="shuffleBtnDps" onclick="shuffleSingleWheel('dps')">🔀 สลับลำดับก่อนสุ่ม</button>
+            <button class="btn loop-btn small" id="loopBtnDps" onclick="toggleContinuousWheel('dps')">🔁 ล้อมข้อหมุนตลอด</button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="canvasDps" class="wheel-canvas" width="344" height="344"></canvas>
+          </div>
+          <div class="wheel-result-box">
+            <div class="wheel-result-label">ผลตัวละครดาเมจ</div>
+            <div class="wheel-result-value" id="resultDps">— ยังไม่ได้สุ่ม —</div>
+            <div class="pool-info-note" id="wheelCountDps"></div>
+          </div>
+        </div>
+
+        <!-- Wheel 3: Support -->
+        <div class="wheel-card" id="wheelCardSup">
+          <div class="wheel-card-head">
+            <div class="box-title"><span class="dot sup"></span>กงล้อสายซัพพอร์ต (Support)</div>
+            <button class="btn small" id="spinBtnSup" onclick="spinSingleWheel('sup')">หมุนซัพพอร์ต</button>
+          </div>
+          <div class="wheel-actions-row">
+            <button class="btn shuffle-btn small" id="shuffleBtnSup" onclick="shuffleSingleWheel('sup')">🔀 สลับลำดับก่อนสุ่ม</button>
+            <button class="btn loop-btn small" id="loopBtnSup" onclick="toggleContinuousWheel('sup')">🔁 ล้อมข้อหมุนตลอด</button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="canvasSup" class="wheel-canvas" width="344" height="344"></canvas>
+          </div>
+          <div class="wheel-result-box">
+            <div class="wheel-result-label">ผลตัวละครซัพพอร์ต</div>
+            <div class="wheel-result-value" id="resultSup">— ยังไม่ได้สุ่ม —</div>
+            <div class="pool-info-note" id="wheelCountSup"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="triple-summary-bar">
+        <div class="triple-badges" id="tripleSummaryBadges">
+          <span class="pill player">ผู้แข่ง: —</span>
+          <span class="pill dps">ดาเมจ: —</span>
+          <span class="pill sup">ซัพพอร์ต: —</span>
+        </div>
+        <button class="btn primary" id="summaryAssignBtn" onclick="openAssignModal()">เลือกลงสายแข่ง</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- POPUP MODAL -->
+  <div class="modal-backdrop" id="assignModalBackdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>สรุปผลที่สุ่มได้ &amp; เลือกตำแหน่งลงสายแข่ง</h2>
+        <button class="remove-btn" onclick="closeAssignModal()">×</button>
+      </div>
+
+      <div class="result-showcase" id="modalPreviewChips"></div>
+
+      <div class="modal-form-grid">
+        <div class="field-group">
+          <label for="modalRoundSelect">เลือกรอบการแข่งขัน</label>
+          <select id="modalRoundSelect" onchange="populateModalMatches()"></select>
+        </div>
+        <div class="field-group">
+          <label for="modalMatchSelect">เลือกคู่ที่</label>
+          <select id="modalMatchSelect" onchange="syncModalSideOptions()"></select>
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label for="modalSideSelect">เลือกฝั่งผู้เล่น</label>
+          <select id="modalSideSelect"></select>
+        </div>
+      </div>
+
+      <p style="font-size: 0.8rem; color: var(--muted);">
+        * ระบบจะนำผลที่สุ่มไว้ไปใส่ในช่องที่เลือกบนสายแข่งทันที โดยคงอยู่หน้ากงล้อเพื่อให้สุ่มคู่ถัดไปได้ต่อเนื่อง
+      </p>
+
+      <div class="modal-footer">
+        <button class="btn small" onclick="closeAssignModal()">ยกเลิก</button>
+        <button class="btn primary small" onclick="confirmAssignToBracket()">ยืนยันลงสายแข่ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      bracketSize: 4,
+      activeRoundIdx: 0,
+      wheelMode: "triple",
+      duoTargetPlayer: "",
+      autoAdvanceRound1: true,
+      pinRound2Winners: false,
+      players: [],
+      dps: [],
+      sup: [],
+      wheelOrder: {
+        players: [],
+        dps: [],
+        sup: []
+      },
+      rounds: [],
+      wheelResults: {
+        players: "",
+        dps: "",
+        sup: ""
+      },
+      wheelAngles: {
+        players: 0,
+        dps: 0,
+        sup: 0
+      },
+      wheelSpinning: {
+        players: false,
+        dps: false,
+        sup: false
+      },
+      wheelLooping: {
+        players: false,
+        dps: false,
+        sup: false
+      },
+      wheelRafIds: {
+        players: null,
+        dps: null,
+        sup: null
+      }
+    };
+
+    const WHEEL_PALETTES = {
+      players: ["#e3efe8", "#d4e7dc", "#eef5f1", "#c7dfd1"],
+      dps: ["#faece3", "#f4decb", "#fdf4ee", "#ebd1bc"],
+      sup: ["#e4f1f7", "#d3e8f2", "#f1f8fb", "#c4dfec"]
+    };
+
+    function isDuoCharMode() {
+      return state.wheelMode === "duo";
+    }
+
+    function getActiveWheelKeys() {
+      return isDuoCharMode() ? ["dps", "sup"] : ["players", "dps", "sup"];
+    }
+
+    function getPlayersInActiveRound(roundIdx = state.activeRoundIdx) {
+      const names = [];
+      const seen = new Set();
+      const roundMatches = (state.rounds && state.rounds[roundIdx]) || [];
+
+      roundMatches.forEach((m) => {
+        if (m.p1 && !seen.has(m.p1)) {
+          seen.add(m.p1);
+          names.push(m.p1);
+        }
+        if (m.p2 && !seen.has(m.p2)) {
+          seen.add(m.p2);
+          names.push(m.p2);
+        }
+      });
+
+      // ในรอบรองชิงหรือรอบชิง หากยังไม่ได้กรอกชื่อลงช่องรอบนั้น ให้ดึงผู้ชนะ/ผู้รอดจากรอบก่อนหน้าแทน
+      if (!names.length && roundIdx > 0) {
+        const losers = getEliminatedLosersUpToRound(roundIdx);
+        (state.rounds[roundIdx - 1] || []).forEach((prevM) => {
+          if (prevM.winner && !seen.has(prevM.winner)) {
+            seen.add(prevM.winner);
+            names.push(prevM.winner);
+          }
+          if (prevM.p1 && !losers.has(prevM.p1) && !seen.has(prevM.p1)) {
+            seen.add(prevM.p1);
+            names.push(prevM.p1);
+          }
+          if (prevM.p2 && !losers.has(prevM.p2) && !seen.has(prevM.p2)) {
+            seen.add(prevM.p2);
+            names.push(prevM.p2);
+          }
+        });
+      }
+
+      // ถ้าเป็นรอบแรกและยังไม่มีใครในช่อง ให้ใช้รายชื่อผู้เข้าแข่งขันที่ตั้งค่าไว้
+      if (!names.length && roundIdx === 0) {
+        (state.players || []).forEach((p) => {
+          if (p && !seen.has(p)) {
+            seen.add(p);
+            names.push(p);
+          }
+        });
+      }
+
+      return names;
+    }
+
+    function syncDuoPlayerSelector() {
+      const wrap = document.getElementById("duoPlayerTargetWrap");
+      const sel = document.getElementById("duoPlayerSelect");
+      if (!wrap || !sel) return;
+
+      if (!isDuoCharMode()) {
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "flex";
+      const candidates = getPlayersInActiveRound(state.activeRoundIdx);
+      if (!candidates.length) {
+        state.duoTargetPlayer = "";
+        sel.innerHTML = `<option value="">-- ไม่มีผู้แข่งในรอบนี้ --</option>`;
+        return;
+      }
+      if (!candidates.includes(state.duoTargetPlayer)) {
+        state.duoTargetPlayer = candidates[0];
+      }
+      sel.innerHTML = candidates
+        .map((name) => `<option value="${escapeAttr(name)}" ${state.duoTargetPlayer === name ? "selected" : ""}>${escapeHtml(name)}</option>`)
+        .join("");
+      sel.value = state.duoTargetPlayer;
+    }
+
+    function changeDuoTargetPlayer(name) {
+      state.duoTargetPlayer = name || "";
+      updateTripleSummary();
+    }
+
+    function changeWheelMode(mode) {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      state.wheelMode = mode === "duo" ? "duo" : "triple";
+      applyWheelModeLayout();
+      syncDuoPlayerSelector();
+      drawAllWheels();
+      updatePoolNotes();
+      updateTripleSummary();
+      refreshWheelButtons();
+    }
+
+    function applyWheelModeLayout() {
+      const isDuo = isDuoCharMode();
+      const grid = document.getElementById("wheelGrid");
+      const pCard = document.getElementById("wheelCardPlayers");
+      const modeSel = document.getElementById("wheelModeSelect");
+      const spinAllBtn = document.getElementById("spinAllBtn");
+
+      if (modeSel) modeSel.value = state.wheelMode;
+      if (grid) grid.classList.toggle("two-wheel-mode", isDuo);
+      if (pCard) pCard.classList.toggle("hidden-wheel", isDuo);
+      if (spinAllBtn) {
+        spinAllBtn.textContent = isDuo ? "หมุนพร้อมกัน 2 กงล้อ" : "หมุนพร้อมกัน 3 กงล้อ";
+      }
+    }
+
+    function fairRandomInt(maxExclusive) {
+      if (maxExclusive <= 1) return 0;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const maxUint32 = 0xffffffff;
+        const limit = maxUint32 - (maxUint32 % maxExclusive);
+        const buf = new Uint32Array(1);
+        let r = 0;
+        do {
+          window.crypto.getRandomValues(buf);
+          r = buf[0];
+        } while (r >= limit);
+        return r % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function fairRandomFloat() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] / 0x100000000;
+      }
+      return Math.random();
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = fairRandomInt(i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function syncWheelOrderForKey(key, forceShuffle = false) {
+      const baseList = state[key] || [];
+      let currentOrder = Array.isArray(state.wheelOrder[key]) ? [...state.wheelOrder[key]] : [];
+
+      if (forceShuffle) {
+        state.wheelOrder[key] = fisherYatesShuffle(baseList);
+        return;
+      }
+
+      const baseSet = new Set(baseList);
+      const countMap = new Map();
+      baseList.forEach((item) => {
+        countMap.set(item, (countMap.get(item) || 0) + 1);
+      });
+
+      const kept = [];
+      const seenCount = new Map();
+      currentOrder.forEach((item) => {
+        if (!baseSet.has(item)) return;
+        const used = seenCount.get(item) || 0;
+        const allowed = countMap.get(item) || 0;
+        if (used < allowed) {
+          kept.push(item);
+          seenCount.set(item, used + 1);
+        }
+      });
+
+      const missing = [];
+      const keptCount = new Map();
+      kept.forEach((item) => keptCount.set(item, (keptCount.get(item) || 0) + 1));
+      baseList.forEach((item) => {
+        const kCount = keptCount.get(item) || 0;
+        const totalCount = countMap.get(item) || 0;
+        if (totalCount > kCount) {
+          missing.push(item);
+          keptCount.set(item, kCount + 1);
+        }
+      });
+
+      state.wheelOrder[key] = [...kept, ...missing];
+    }
+
+    function shuffleSingleWheel(key) {
+      if (state.wheelSpinning[key]) return;
+      syncWheelOrderForKey(key, true);
+      state.wheelAngles[key] = (state.wheelAngles[key] + fairRandomFloat() * Math.PI * 2) % (Math.PI * 2);
+      drawWheel(key);
+      updatePoolNotes();
+    }
+
+    function shuffleAllWheels() {
+      const anySpinning = state.wheelSpinning.players || state.wheelSpinning.dps || state.wheelSpinning.sup;
+      if (anySpinning) return;
+      getActiveWheelKeys().forEach((k) => {
+        syncWheelOrderForKey(k, true);
+        state.wheelAngles[k] = (state.wheelAngles[k] + fairRandomFloat() * Math.PI * 2) % (Math.PI * 2);
+      });
+      drawAllWheels();
+      updatePoolNotes();
+    }
+
+    function toggleRound2WinnerPin() {
+      state.pinRound2Winners = !state.pinRound2Winners;
+      updatePoolNotes();
+      drawWheel("players");
+      refreshWheelButtons();
+    }
+
+    function getRound1WinnersSet() {
+      const winners = new Set();
+      if (!state.rounds || !state.rounds.length) return winners;
+      (state.rounds[0] || []).forEach((m) => {
+        if (m.winner) winners.add(m.winner);
+      });
+      return winners;
+    }
+
+    function getEliminatedLosersUpToRound(targetRoundIdx) {
+      const losers = new Set();
+      if (!state.rounds || !state.rounds.length || targetRoundIdx <= 0) return losers;
+      const limitR = Math.min(targetRoundIdx - 1, state.rounds.length - 1);
+      for (let r = 0; r <= limitR; r++) {
+        (state.rounds[r] || []).forEach((m) => {
+          if (!m.winner) return;
+          if (m.p1 && m.p1 !== m.winner) losers.add(m.p1);
+          if (m.p2 && m.p2 !== m.winner) losers.add(m.p2);
+        });
+      }
+      return losers;
+    }
+
+    function getRound1LosersSet() {
+      return getEliminatedLosersUpToRound(1);
+    }
+
+    function isSemifinalRound(targetRoundIdx) {
+      const totalRounds = state.rounds.length || 0;
+      if (!totalRounds) return false;
+      return (totalRounds - 1 - targetRoundIdx) === 1;
+    }
+
+    function isFinalRound(targetRoundIdx) {
+      const totalRounds = state.rounds.length || 0;
+      if (!totalRounds) return false;
+      return targetRoundIdx === totalRounds - 1;
+    }
+
+    function isKnockoutLateRound(targetRoundIdx) {
+      return targetRoundIdx > 0 && (isSemifinalRound(targetRoundIdx) || isFinalRound(targetRoundIdx));
+    }
+
+    function changeAutoAdvanceRound1(isAuto) {
+      state.autoAdvanceRound1 = Boolean(isAuto);
+      const sel = document.getElementById("autoAdvanceSelect");
+      if (sel) sel.value = state.autoAdvanceRound1 ? "auto" : "manual";
+      recomputeAllMatches();
+      renderBracket();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function getFirstRoundAssignedPlayersSet() {
+      const assigned = new Set();
+      if (!state.rounds || !state.rounds.length) return assigned;
+      (state.rounds[0] || []).forEach((m) => {
+        if (m.p1) assigned.add(m.p1);
+        if (m.p2) assigned.add(m.p2);
+      });
+      return assigned;
+    }
+
+    function stopContinuousLoop(key, pickCurrent = true) {
+      if (!state.wheelLooping[key]) return;
+      state.wheelLooping[key] = false;
+      if (state.wheelRafIds[key] !== null) {
+        cancelAnimationFrame(state.wheelRafIds[key]);
+        state.wheelRafIds[key] = null;
+      }
+      if (pickCurrent) {
+        const pool = getWheelPoolItems(key, state.activeRoundIdx);
+        const picked = getWinnerFromAngle(state.wheelAngles[key], pool);
+        if (picked) {
+          state.wheelResults[key] = picked;
+          updateWheelResultText(key, picked);
+          updateTripleSummary();
+        }
+      }
+      refreshWheelButtons();
+    }
+
+    function toggleContinuousWheel(key) {
+      if (state.wheelSpinning[key]) return;
+      const pool = getWheelPoolItems(key, state.activeRoundIdx);
+      if (!pool.length) return;
+
+      if (state.wheelLooping[key]) {
+        stopContinuousLoop(key, true);
+        return;
+      }
+
+      state.wheelLooping[key] = true;
+      refreshWheelButtons();
+
+      let lastTime = performance.now();
+      const speedRadPerSec = 10.5;
+
+      function loopStep(now) {
+        if (!state.wheelLooping[key]) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        state.wheelAngles[key] = (state.wheelAngles[key] + speedRadPerSec * dt) % (Math.PI * 2);
+        drawWheel(key);
+
+        const currentPool = getWheelPoolItems(key, state.activeRoundIdx);
+        const liveItem = getWinnerFromAngle(state.wheelAngles[key], currentPool);
+        if (liveItem) {
+          updateWheelResultText(key, `${liveItem} (กำลังหมุน...)`);
+        }
+
+        state.wheelRafIds[key] = requestAnimationFrame(loopStep);
+      }
+
+      state.wheelRafIds[key] = requestAnimationFrame(loopStep);
+    }
+
+    function buildEmptyRounds(size) {
+      const rounds = [];
+      let matchCount = Math.max(1, Math.floor(size / 2));
+      while (matchCount >= 1) {
+        const matches = [];
+        for (let i = 0; i < matchCount; i++) {
+          matches.push({
+            p1: "",
+            p2: "",
+            p1Dps: "",
+            p1Sup: "",
+            p2Dps: "",
+            p2Sup: "",
+            score1: "",
+            score2: "",
+            winner: ""
+          });
+        }
+        rounds.push(matches);
+        if (matchCount === 1) break;
+        matchCount = Math.floor(matchCount / 2);
+      }
+      return rounds;
+    }
+
+    function changeBracketSize(newSize) {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      state.bracketSize = newSize;
+      state.activeRoundIdx = 0;
+      document.getElementById("bracketSizeSelect").value = String(newSize);
+      document.getElementById("bracketSizeSelect2").value = String(newSize);
+      state.rounds = buildEmptyRounds(newSize);
+      syncRoundSelectors();
+      renderSetupLists();
+      renderBracket();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function changeActiveWheelRound(roundIdx) {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      const maxRound = Math.max(0, state.rounds.length - 1);
+      state.activeRoundIdx = Math.min(maxRound, Math.max(0, Number(roundIdx) || 0));
+      syncRoundSelectors();
+      syncDuoPlayerSelector();
+      renderSetupLists();
+      drawAllWheels();
+      updatePoolNotes();
+      updateTripleSummary();
+      refreshWheelButtons();
+    }
+
+    function syncRoundSelectors() {
+      if (!state.rounds.length) {
+        state.rounds = buildEmptyRounds(state.bracketSize);
+      }
+      const totalRounds = state.rounds.length;
+      if (state.activeRoundIdx >= totalRounds) {
+        state.activeRoundIdx = 0;
+      }
+
+      const optionsHtml = state.rounds
+        .map((_, rIdx) => `<option value="${rIdx}">${getRoundLabel(rIdx, totalRounds)}</option>`)
+        .join("");
+
+      const setupSel = document.getElementById("setupRoundPoolSelect");
+      const wheelSel = document.getElementById("wheelRoundSelect");
+      if (setupSel) {
+        setupSel.innerHTML = optionsHtml;
+        setupSel.value = String(state.activeRoundIdx);
+      }
+      if (wheelSel) {
+        wheelSel.innerHTML = optionsHtml;
+        wheelSel.value = String(state.activeRoundIdx);
+      }
+    }
+
+    function getUsedCharactersUpToRound(targetRoundIdx, role) {
+      const used = new Set();
+      if (!state.rounds.length || targetRoundIdx <= 0) return used;
+
+      const limitRound = Math.min(targetRoundIdx - 1, state.rounds.length - 1);
+      for (let r = 0; r <= limitRound; r++) {
+        const matches = state.rounds[r] || [];
+        matches.forEach((m) => {
+          if (role === "dps") {
+            if (m.p1Dps) used.add(m.p1Dps);
+            if (m.p2Dps) used.add(m.p2Dps);
+          } else if (role === "sup") {
+            if (m.p1Sup) used.add(m.p1Sup);
+            if (m.p2Sup) used.add(m.p2Sup);
+          }
+        });
+      }
+      return used;
+    }
+
+    function getAvailableCharactersForRound(role, targetRoundIdx = state.activeRoundIdx) {
+      syncWheelOrderForKey(role, false);
+      const orderedList = state.wheelOrder[role] || [];
+      const excluded = getUsedCharactersUpToRound(targetRoundIdx, role);
+      return orderedList.filter((item) => !excluded.has(item));
+    }
+
+    function getAvailablePlayersForRound(targetRoundIdx = state.activeRoundIdx) {
+      syncWheelOrderForKey("players", false);
+      const orderedList = state.wheelOrder.players || [];
+
+      if (state.pinRound2Winners) {
+        const r1Winners = getRound1WinnersSet();
+        return orderedList.filter((p) => r1Winners.has(p));
+      }
+
+      // รอบแรก (index 0): ห้ามซ้ำกับคนที่มีชื่อในสายแข่งแล้วเด็ดขาด
+      if (targetRoundIdx === 0) {
+        const inBracketSet = getAllBracketPlayersSet();
+        return orderedList.filter((p) => !inBracketSet.has(p));
+      }
+
+      // รอบชิงชนะเลิศ: แสดงเฉพาะผู้ชนะ 2 คนจากรอบก่อนหน้า (ตัดคนแพ้ออก) และสุ่มทับลงรอบชิงได้
+      if (isFinalRound(targetRoundIdx) && targetRoundIdx > 0) {
+        const losers = getEliminatedLosersUpToRound(targetRoundIdx);
+        const semifinalWinners = new Set();
+        (state.rounds[targetRoundIdx - 1] || []).forEach((prevM) => {
+          if (prevM.winner && !losers.has(prevM.winner)) {
+            semifinalWinners.add(prevM.winner);
+          }
+        });
+        // หากยังไม่ครบ 2 ผู้ชนะจากรอบก่อนหน้า ให้ดึงผู้รอดที่ยังไม่แพ้ในรอบรองเพิ่มได้
+        if (semifinalWinners.size < 2) {
+          (state.rounds[targetRoundIdx - 1] || []).forEach((prevM) => {
+            if (prevM.p1 && !losers.has(prevM.p1)) semifinalWinners.add(prevM.p1);
+            if (prevM.p2 && !losers.has(prevM.p2)) semifinalWinners.add(prevM.p2);
+          });
+        }
+        return orderedList.filter((p) => semifinalWinners.has(p));
+      }
+
+      // รอบรองชิง: ตัดคนที่แพ้ออก เหลือเฉพาะคนที่ยังไม่แพ้/ผู้ชนะ และยังไม่ถูกใส่ครบในรอบนั้น
+      if (isSemifinalRound(targetRoundIdx) && targetRoundIdx > 0) {
+        const losers = getEliminatedLosersUpToRound(targetRoundIdx);
+        const alreadyInTargetRound = new Set();
+        (state.rounds[targetRoundIdx] || []).forEach((m) => {
+          if (m.p1) alreadyInTargetRound.add(m.p1);
+          if (m.p2) alreadyInTargetRound.add(m.p2);
+        });
+        return orderedList.filter((p) => !losers.has(p) && !alreadyInTargetRound.has(p));
+      }
+
+      // รอบที่ 3 (index 2): ใครที่มีชื่อในตารางรอบแรกแล้วจะไม่สุ่มออก
+      if (targetRoundIdx === 2) {
+        const assignedR1 = getFirstRoundAssignedPlayersSet();
+        return orderedList.filter((p) => !assignedR1.has(p));
+      }
+
+      return orderedList;
+    }
+
+    function getWheelPoolItems(key, targetRoundIdx = state.activeRoundIdx) {
+      syncWheelOrderForKey(key, false);
+      if (key === "dps" || key === "sup") {
+        return getAvailableCharactersForRound(key, targetRoundIdx);
+      }
+      if (key === "players") {
+        return getAvailablePlayersForRound(targetRoundIdx);
+      }
+      return state.wheelOrder[key] || [];
+    }
+
+    function updatePoolNotes() {
+      const totalRounds = state.rounds.length || 1;
+      const roundName = getRoundLabel(state.activeRoundIdx, totalRounds);
+
+      const usedDps = getUsedCharactersUpToRound(state.activeRoundIdx, "dps");
+      const usedSup = getUsedCharactersUpToRound(state.activeRoundIdx, "sup");
+      const availDps = getAvailableCharactersForRound("dps", state.activeRoundIdx);
+      const availSup = getAvailableCharactersForRound("sup", state.activeRoundIdx);
+      const availPlayers = getWheelPoolItems("players", state.activeRoundIdx);
+
+      const setupDpsNote = document.getElementById("setupPoolNoteDps");
+      const setupSupNote = document.getElementById("setupPoolNoteSup");
+      if (setupDpsNote) {
+        setupDpsNote.textContent =
+          state.activeRoundIdx === 0
+            ? `รอบแรก: ใช้ตัวละครได้ครบทุกตัว (${availDps.length}/${state.dps.length} ตัว)`
+            : `${roundName}: ตัดตัวจากรอบก่อนหน้าออกแล้ว ${usedDps.size} ตัว (เหลือสุ่ม/ใช้ได้ ${availDps.length} ตัว)`;
+      }
+      if (setupSupNote) {
+        setupSupNote.textContent =
+          state.activeRoundIdx === 0
+            ? `รอบแรก: ใช้ตัวละครได้ครบทุกตัว (${availSup.length}/${state.sup.length} ตัว)`
+            : `${roundName}: ตัดตัวจากรอบก่อนหน้าออกแล้ว ${usedSup.size} ตัว (เหลือสุ่ม/ใช้ได้ ${availSup.length} ตัว)`;
+      }
+
+      const wPlayers = document.getElementById("wheelCountPlayers");
+      const wDps = document.getElementById("wheelCountDps");
+      const wSup = document.getElementById("wheelCountSup");
+      if (wPlayers) {
+        if (state.pinRound2Winners) {
+          wPlayers.textContent = `โหมดปักหมุดผู้ชนะรอบ 1 • เหลือให้สุ่ม ${availPlayers.length} คน`;
+        } else if (state.activeRoundIdx === 0) {
+          wPlayers.textContent = `${roundName} • ตัดคนที่มีชื่อในสายแข่งแล้วออก • เหลือ ${availPlayers.length} คน`;
+        } else if (isKnockoutLateRound(state.activeRoundIdx)) {
+          const losers = getEliminatedLosersUpToRound(state.activeRoundIdx);
+          wPlayers.textContent = `${roundName} • ตัดคนแพ้ออกแล้ว (${losers.size} คน) เหลือผู้ชนะ/ผู้เข้ารอบ • สุ่มได้ ${availPlayers.length} คน`;
+        } else if (state.activeRoundIdx === 2) {
+          wPlayers.textContent = `${roundName} • ตัดคนที่มีในตารางรอบแรกออกแล้ว • เหลือ ${availPlayers.length} คน`;
+        } else {
+          wPlayers.textContent = `${roundName} • มีให้สุ่ม ${availPlayers.length} คน`;
+        }
+      }
+      if (wDps) wDps.textContent = `${roundName} • เหลือให้สุ่ม ${availDps.length} ตัว (ตัดรอบก่อนหน้า ${usedDps.size})`;
+      if (wSup) wSup.textContent = `${roundName} • เหลือให้สุ่ม ${availSup.length} ตัว (ตัดรอบก่อนหน้า ${usedSup.size})`;
+    }
+
+    function switchPage(page) {
+      if (page !== "wheels") {
+        ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      }
+
+      document.getElementById("pageSetup").classList.toggle("active", page === "setup");
+      document.getElementById("pageBracket").classList.toggle("active", page === "bracket");
+      document.getElementById("pageWheels").classList.toggle("active", page === "wheels");
+
+      document.getElementById("tabSetup").classList.toggle("active", page === "setup");
+      document.getElementById("tabBracket").classList.toggle("active", page === "bracket");
+      document.getElementById("tabWheels").classList.toggle("active", page === "wheels");
+
+      syncRoundSelectors();
+
+      if (page === "bracket") {
+        if (!state.rounds.length) {
+          state.rounds = buildEmptyRounds(state.bracketSize);
+        }
+        sanitizeFirstRoundPlayers();
+        recomputeAllMatches();
+        renderBracket();
+      } else if (page === "wheels") {
+        ["players", "dps", "sup"].forEach((k) => syncWheelOrderForKey(k, false));
+        applyWheelModeLayout();
+        syncDuoPlayerSelector();
+        drawAllWheels();
+        updatePoolNotes();
+        updateTripleSummary();
+        refreshWheelButtons();
+      } else {
+        renderSetupLists();
+        updatePoolNotes();
+      }
+    }
+
+    function handleEnter(e, key) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addSingle(key);
+      }
+    }
+
+    function addSingle(key) {
+      const inputMap = {
+        players: "inputPlayer",
+        dps: "inputDps",
+        sup: "inputSup"
+      };
+      const inputEl = document.getElementById(inputMap[key]);
+      const val = inputEl.value.trim();
+      if (!val) return;
+      state[key].push(val);
+      syncWheelOrderForKey(key, false);
+      inputEl.value = "";
+      renderSetupLists();
+      renderBracket();
+      drawWheel(key);
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function addBulk(key) {
+      const bulkMap = {
+        players: "bulkPlayers",
+        dps: "bulkDps",
+        sup: "bulkSup"
+      };
+      const textarea = document.getElementById(bulkMap[key]);
+      const lines = textarea.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!lines.length) return;
+      state[key].push(...lines);
+      syncWheelOrderForKey(key, false);
+      textarea.value = "";
+      renderSetupLists();
+      renderBracket();
+      drawWheel(key);
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function removeItem(key, index) {
+      state[key].splice(index, 1);
+      syncWheelOrderForKey(key, false);
+      if (key === "players") {
+        sanitizeFirstRoundPlayers();
+        recomputeAllMatches();
+      }
+      renderSetupLists();
+      renderBracket();
+      drawWheel(key);
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function clearAllLists() {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      state.players = [];
+      state.dps = [];
+      state.sup = [];
+      state.wheelOrder = { players: [], dps: [], sup: [] };
+      state.wheelResults = { players: "", dps: "", sup: "" };
+      state.rounds = buildEmptyRounds(state.bracketSize);
+      renderSetupLists();
+      renderBracket();
+      drawAllWheels();
+      updatePoolNotes();
+      updateTripleSummary();
+      refreshWheelButtons();
+    }
+
+    function resetMatchResults() {
+      state.rounds = buildEmptyRounds(state.bracketSize);
+      renderBracket();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function renderSetupLists() {
+      const excludedDps = getUsedCharactersUpToRound(state.activeRoundIdx, "dps");
+      const excludedSup = getUsedCharactersUpToRound(state.activeRoundIdx, "sup");
+
+      const configs = [
+        { key: "players", listId: "listPlayers", countId: "countPlayers", unit: "รายการ", emptyText: "ยังไม่มีรายชื่อผู้เข้าแข่งขัน", excludedSet: new Set() },
+        { key: "dps", listId: "listDps", countId: "countDps", unit: "ตัว", emptyText: "ยังไม่มีรายชื่อตัวละครดาเมจ", excludedSet: excludedDps },
+        { key: "sup", listId: "listSup", countId: "countSup", unit: "ตัว", emptyText: "ยังไม่มีรายชื่อตัวละครซัพพอร์ต", excludedSet: excludedSup }
+      ];
+
+      configs.forEach(({ key, listId, countId, unit, emptyText, excludedSet }) => {
+        const listEl = document.getElementById(listId);
+        const countEl = document.getElementById(countId);
+        const items = state[key];
+        const availableCount = items.filter((name) => !excludedSet.has(name)).length;
+        countEl.textContent = excludedSet.size > 0 ? `${availableCount}/${items.length} ${unit}` : `${items.length} ${unit}`;
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="empty-hint">${emptyText}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map((name, idx) => {
+            const isExcluded = excludedSet.has(name);
+            const tagHtml = isExcluded
+              ? `<span style="font-size:0.74rem; color:var(--danger); font-weight:700;">(ใช้รอบก่อนหน้าแล้ว)</span>`
+              : "";
+            return `
+            <div class="item-chip" style="${isExcluded ? "opacity: 0.58;" : ""}">
+              <span title="${escapeHtml(name)}">${idx + 1}. ${escapeHtml(name)} ${tagHtml}</span>
+              <button class="remove-btn" title="ลบ" onclick="removeItem('${key}', ${idx})">×</button>
+            </div>
+          `;
+          })
+          .join("");
+      });
+    }
+
+    function drawAllWheels() {
+      drawWheel("players");
+      drawWheel("dps");
+      drawWheel("sup");
+    }
+
+    function drawWheel(key) {
+      const canvasMap = {
+        players: "canvasPlayers",
+        dps: "canvasDps",
+        sup: "canvasSup"
+      };
+      const canvas = document.getElementById(canvasMap[key]);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const items = getWheelPoolItems(key, state.activeRoundIdx);
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = Math.min(cx, cy) - 6;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (!items.length) {
+        ctx.fillStyle = "#f7f2e7";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#6e6253";
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        let emptyMsg = "ยังไม่มีรายชื่อในหน้าแรก";
+        if (key === "players" && state.pinRound2Winners) {
+          emptyMsg = "ยังไม่มีผู้ชนะจากรอบ 1";
+        } else if (key === "players" && state.activeRoundIdx === 0 && state.players.length > 0) {
+          emptyMsg = "คนที่มีชื่อในสายถูกตัดออกหมดแล้ว";
+        } else if (key === "players" && isSemifinalRound(state.activeRoundIdx) && state.players.length > 0) {
+          emptyMsg = "ตัดคนแพ้รอบ 1 ออกแล้วไม่เหลือรายชื่อ";
+        } else if (key === "players" && state.activeRoundIdx === 2 && state.players.length > 0) {
+          emptyMsg = "คนในรอบแรกถูกตัดออกหมดแล้ว";
+        } else if ((key === "dps" || key === "sup") && state[key].length > 0) {
+          emptyMsg = "ตัวละครรอบนี้ถูกใช้หมดแล้ว";
+        }
+        ctx.fillText(emptyMsg, cx, cy);
+        return;
+      }
+
+      const sliceAngle = (Math.PI * 2) / items.length;
+      const palette = WHEEL_PALETTES[key];
+
+      items.forEach((label, i) => {
+        const startAngle = state.wheelAngles[key] + i * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#cbbba0";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.fillStyle = "#2b231a";
+        const fontSize = items.length <= 6 ? 14 : items.length <= 12 ? 12.5 : 11;
+        ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        const maxChars = items.length <= 6 ? 16 : 14;
+        const displayLabel = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
+        ctx.fillText(displayLabel, r - 16, 0);
+        ctx.restore();
+      });
+
+      ctx.fillStyle = "#fffdf9";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#8c6d46";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function getWinnerFromAngle(angle, items) {
+      if (!items || !items.length) return "";
+      const sliceAngle = (Math.PI * 2) / items.length;
+      const pointerAngle = -Math.PI / 2;
+      const normalized = (((pointerAngle - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const idx = Math.floor(normalized / sliceAngle) % items.length;
+      return items[idx];
+    }
+
+    function computeFairTargetAngle(currentAngle, sliceCount) {
+      const winnerIdx = fairRandomInt(sliceCount);
+      const sliceAngle = (Math.PI * 2) / sliceCount;
+      const pointerAngle = -Math.PI / 2;
+      const innerMargin = sliceAngle * 0.1;
+      const offsetWithinSlice = innerMargin + fairRandomFloat() * (sliceAngle - innerMargin * 2);
+      const desiredBaseAngle = pointerAngle - (winnerIdx * sliceAngle + offsetWithinSlice);
+      const currentMod = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const desiredMod = ((desiredBaseAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const deltaMod = (desiredMod - currentMod + Math.PI * 2) % (Math.PI * 2);
+      const extraSpins = (6 + fairRandomInt(4)) * Math.PI * 2;
+      return currentAngle + extraSpins + deltaMod;
+    }
+
+    function spinSingleWheel(key, options = {}) {
+      const { openModalAfter = false } = options;
+      stopContinuousLoop(key, false);
+      const items = getWheelPoolItems(key, state.activeRoundIdx);
+      if (!items.length || state.wheelSpinning[key]) return Promise.resolve("");
+
+      return new Promise((resolve) => {
+        state.wheelSpinning[key] = true;
+        refreshWheelButtons();
+
+        const canvasMap = {
+          players: "canvasPlayers",
+          dps: "canvasDps",
+          sup: "canvasSup"
+        };
+        const canvasEl = document.getElementById(canvasMap[key]);
+        const pointerEl = canvasEl && canvasEl.parentElement
+          ? canvasEl.parentElement.querySelector(".wheel-pointer")
+          : null;
+
+        const startAngle = state.wheelAngles[key];
+        const targetAngle = computeFairTargetAngle(startAngle, items.length);
+        const duration = 10000;
+        const startTime = performance.now();
+        let lastSliceIdx = -1;
+
+        // ชะลอความเร็วแบบต่อเนื่องลื่นไหลตลอดทาง (ไม่มีรอยต่อหักมุมตอนท้าย) จนหยุดนิ่งสนิทที่ 1
+        function smoothDecelEase(x) {
+          const clamped = Math.min(1, Math.max(0, x));
+          if (clamped >= 1) return 1;
+          return 1 - Math.pow(1 - clamped, 4.2);
+        }
+
+        function animate(now) {
+          const elapsed = now - startTime;
+          const rawT = elapsed / duration;
+          const t = Math.min(1, rawT);
+          const eased = smoothDecelEase(t);
+
+          if (rawT < 1) {
+            state.wheelAngles[key] = startAngle + (targetAngle - startAngle) * eased;
+            drawWheel(key);
+
+            const currentPool = getWheelPoolItems(key, state.activeRoundIdx);
+            if (currentPool.length) {
+              const sliceAngle = (Math.PI * 2) / currentPool.length;
+              const pointerAngle = -Math.PI / 2;
+              const norm = (((pointerAngle - state.wheelAngles[key]) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+              const curIdx = Math.floor(norm / sliceAngle) % currentPool.length;
+              const liveLabel = currentPool[curIdx];
+              updateWheelResultText(key, t > 0.72 ? `กำลังลุ้น... ${liveLabel}` : `${liveLabel} (กำลังหมุน...)`);
+            }
+            requestAnimationFrame(animate);
+          } else {
+            state.wheelAngles[key] = targetAngle;
+            drawWheel(key);
+            const finalPool = getWheelPoolItems(key, state.activeRoundIdx);
+            const picked = getWinnerFromAngle(state.wheelAngles[key], finalPool);
+            state.wheelResults[key] = picked;
+            state.wheelSpinning[key] = false;
+            updateWheelResultText(key, picked);
+            updateTripleSummary();
+            refreshWheelButtons();
+            if (openModalAfter) {
+              openAssignModal();
+            }
+            resolve(picked);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      });
+    }
+
+    async function spinAllWheels() {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, false));
+      const activeKeys = getActiveWheelKeys();
+      const keys = activeKeys.filter(
+        (k) => getWheelPoolItems(k, state.activeRoundIdx).length > 0 && !state.wheelSpinning[k]
+      );
+      if (!keys.length) return;
+      await Promise.all(keys.map((k) => spinSingleWheel(k, { openModalAfter: false })));
+      openAssignModal();
+    }
+
+    function updateWheelResultText(key, val) {
+      const map = {
+        players: "resultPlayers",
+        dps: "resultDps",
+        sup: "resultSup"
+      };
+      const el = document.getElementById(map[key]);
+      if (el) el.textContent = val || "— ยังไม่ได้สุ่ม —";
+    }
+
+    function updateTripleSummary() {
+      const d = state.wheelResults.dps || "—";
+      const s = state.wheelResults.sup || "—";
+      const box = document.getElementById("tripleSummaryBadges");
+      if (!box) return;
+
+      if (isDuoCharMode()) {
+        const target = state.duoTargetPlayer || "—";
+        box.innerHTML = `
+          <span class="pill player">ผู้รับตัว: ${escapeHtml(target)}</span>
+          <span class="pill dps">ดาเมจ: ${escapeHtml(d)}</span>
+          <span class="pill sup">ซัพพอร์ต: ${escapeHtml(s)}</span>
+        `;
+        return;
+      }
+
+      const p = state.wheelResults.players || "—";
+      box.innerHTML = `
+        <span class="pill player">ผู้แข่ง: ${escapeHtml(p)}</span>
+        <span class="pill dps">ดาเมจ: ${escapeHtml(d)}</span>
+        <span class="pill sup">ซัพพอร์ต: ${escapeHtml(s)}</span>
+      `;
+    }
+
+    function refreshWheelButtons() {
+      const anySpinning = state.wheelSpinning.players || state.wheelSpinning.dps || state.wheelSpinning.sup;
+      const pCount = getWheelPoolItems("players", state.activeRoundIdx).length;
+      const dCount = getWheelPoolItems("dps", state.activeRoundIdx).length;
+      const sCount = getWheelPoolItems("sup", state.activeRoundIdx).length;
+
+      document.getElementById("spinBtnPlayers").disabled = state.wheelSpinning.players || pCount === 0;
+      document.getElementById("spinBtnDps").disabled = state.wheelSpinning.dps || dCount === 0;
+      document.getElementById("spinBtnSup").disabled = state.wheelSpinning.sup || sCount === 0;
+
+      document.getElementById("shuffleBtnPlayers").disabled = state.wheelSpinning.players || state.wheelLooping.players || pCount <= 1;
+      document.getElementById("shuffleBtnDps").disabled = state.wheelSpinning.dps || state.wheelLooping.dps || dCount <= 1;
+      document.getElementById("shuffleBtnSup").disabled = state.wheelSpinning.sup || state.wheelLooping.sup || sCount <= 1;
+      document.getElementById("shuffleAllBtn").disabled = anySpinning || (pCount <= 1 && dCount <= 1 && sCount <= 1);
+
+      const pinBtn = document.getElementById("pinRound2Btn");
+      if (pinBtn) {
+        pinBtn.classList.toggle("pinned", state.pinRound2Winners);
+        pinBtn.textContent = state.pinRound2Winners ? "📌 ปักหมุดผู้ชนะรอบ 1 (เปิด)" : "📌 ปักหมุดผู้ชนะรอบ 1";
+        pinBtn.disabled = anySpinning || state.wheelLooping.players;
+      }
+
+      const loopConfig = [
+        { key: "players", id: "loopBtnPlayers", count: pCount },
+        { key: "dps", id: "loopBtnDps", count: dCount },
+        { key: "sup", id: "loopBtnSup", count: sCount }
+      ];
+      loopConfig.forEach(({ key, id, count }) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const isLoop = state.wheelLooping[key];
+        btn.classList.toggle("looping", isLoop);
+        btn.textContent = isLoop ? "⏹ หยุดล้อมข้อ" : "🔁 ล้อมข้อหมุนตลอด";
+        btn.disabled = state.wheelSpinning[key] || count === 0;
+      });
+
+      const activeCounts = isDuoCharMode() ? [dCount, sCount] : [pCount, dCount, sCount];
+      document.getElementById("spinAllBtn").disabled = anySpinning || activeCounts.every((c) => c === 0);
+      document.getElementById("openAssignModalBtn").disabled = anySpinning;
+      document.getElementById("summaryAssignBtn").disabled = anySpinning;
+    }
+
+    function findLatestEmptySlot() {
+      const totalRounds = state.rounds.length;
+      if (!totalRounds) {
+        return { roundIdx: 0, matchIdx: 0, side: "p1" };
+      }
+
+      const preferredOrder = [];
+      for (let r = state.activeRoundIdx; r < totalRounds; r++) {
+        preferredOrder.push(r);
+      }
+      for (let r = 0; r < state.activeRoundIdx; r++) {
+        preferredOrder.push(r);
+      }
+
+      if (isDuoCharMode() && state.duoTargetPlayer) {
+        for (const rIdx of preferredOrder) {
+          const matches = state.rounds[rIdx] || [];
+          for (let mIdx = 0; mIdx < matches.length; mIdx++) {
+            const m = matches[mIdx];
+            if (m.p1 === state.duoTargetPlayer) return { roundIdx: rIdx, matchIdx: mIdx, side: "p1" };
+            if (m.p2 === state.duoTargetPlayer) return { roundIdx: rIdx, matchIdx: mIdx, side: "p2" };
+          }
+        }
+      }
+
+      // ถ้ารอบที่เลือกเป็นรอบชิง และสุ่มชื่อผู้แข่งได้แล้ว ให้เล็งช่องในรอบชิงเพื่อทับชื่อลงไปได้ทันที
+      if (isFinalRound(state.activeRoundIdx) && !isDuoCharMode() && state.wheelResults.players) {
+        const finalMatches = state.rounds[state.activeRoundIdx] || [];
+        if (finalMatches.length > 0) {
+          const fm = finalMatches[0];
+          if (!fm.p1) return { roundIdx: state.activeRoundIdx, matchIdx: 0, side: "p1" };
+          if (!fm.p2) return { roundIdx: state.activeRoundIdx, matchIdx: 0, side: "p2" };
+          return { roundIdx: state.activeRoundIdx, matchIdx: 0, side: "p1" };
+        }
+      }
+
+      for (const rIdx of preferredOrder) {
+        const matches = state.rounds[rIdx] || [];
+        // เริ่มจากคู่ที่ 1 (mIdx = 0) ก่อน แล้วค่อยไล่คู่ถัดไปที่ยังว่างอยู่
+        for (let mIdx = 0; mIdx < matches.length; mIdx++) {
+          const m = matches[mIdx];
+          if (!m.p1) return { roundIdx: rIdx, matchIdx: mIdx, side: "p1" };
+          if (!m.p2) return { roundIdx: rIdx, matchIdx: mIdx, side: "p2" };
+        }
+      }
+
+      const fallbackRound = Math.min(state.activeRoundIdx, totalRounds - 1);
+      return { roundIdx: fallbackRound, matchIdx: 0, side: "p1" };
+    }
+
+    function openAssignModal() {
+      ["players", "dps", "sup"].forEach((k) => stopContinuousLoop(k, true));
+
+      if (!state.rounds.length) {
+        state.rounds = buildEmptyRounds(state.bracketSize);
+      }
+      recomputeAllMatches();
+
+      const p = state.wheelResults.players;
+      const d = state.wheelResults.dps;
+      const s = state.wheelResults.sup;
+      const showcaseEl = document.getElementById("modalPreviewChips");
+
+      if (isDuoCharMode()) {
+        showcaseEl.classList.add("duo-mode");
+        showcaseEl.innerHTML = `
+          <div class="showcase-card dps-box">
+            <div class="showcase-role">ตัวละครดาเมจ (DPS)</div>
+            <div class="showcase-name">${d ? escapeHtml(d) : "ยังไม่ได้สุ่ม"}</div>
+          </div>
+          <div class="showcase-card sup-box">
+            <div class="showcase-role">ตัวละครซัพพอร์ต (Support)</div>
+            <div class="showcase-name">${s ? escapeHtml(s) : "ยังไม่ได้สุ่ม"}</div>
+          </div>
+        `;
+      } else {
+        showcaseEl.classList.remove("duo-mode");
+        showcaseEl.innerHTML = `
+          <div class="showcase-card player-box">
+            <div class="showcase-role">ผู้เข้าแข่งขัน</div>
+            <div class="showcase-name">${p ? escapeHtml(p) : "ยังไม่ได้สุ่ม"}</div>
+          </div>
+          <div class="showcase-card dps-box">
+            <div class="showcase-role">ตัวละครดาเมจ (DPS)</div>
+            <div class="showcase-name">${d ? escapeHtml(d) : "ยังไม่ได้สุ่ม"}</div>
+          </div>
+          <div class="showcase-card sup-box">
+            <div class="showcase-role">ตัวละครซัพพอร์ต (Support)</div>
+            <div class="showcase-name">${s ? escapeHtml(s) : "ยังไม่ได้สุ่ม"}</div>
+          </div>
+        `;
+      }
+
+      const latestEmpty = findLatestEmptySlot();
+      const roundSelect = document.getElementById("modalRoundSelect");
+      const totalRounds = state.rounds.length;
+      roundSelect.innerHTML = state.rounds
+        .map((_, rIdx) => `<option value="${rIdx}">${getRoundLabel(rIdx, totalRounds)}</option>`)
+        .join("");
+
+      roundSelect.value = String(latestEmpty.roundIdx);
+      populateModalMatches(latestEmpty.matchIdx);
+      const sideSelect = document.getElementById("modalSideSelect");
+      if (sideSelect) {
+        sideSelect.value = latestEmpty.side;
+      }
+      document.getElementById("assignModalBackdrop").classList.add("open");
+    }
+
+    function closeAssignModal() {
+      document.getElementById("assignModalBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "assignModalBackdrop") {
+        closeAssignModal();
+      }
+    }
+
+    function populateModalMatches(preferredMatchIdx = null) {
+      const rIdx = Number(document.getElementById("modalRoundSelect").value || 0);
+      const matches = state.rounds[rIdx] || [];
+      const matchSelect = document.getElementById("modalMatchSelect");
+
+      matchSelect.innerHTML = matches
+        .map((m, mIdx) => {
+          const leftLabel = m.p1 || "ว่าง";
+          const rightLabel = m.p2 || "ว่าง";
+          return `<option value="${mIdx}">คู่ที่ ${mIdx + 1} (${escapeHtml(leftLabel)} vs ${escapeHtml(rightLabel)})</option>`;
+        })
+        .join("");
+
+      if (preferredMatchIdx !== null && preferredMatchIdx >= 0 && preferredMatchIdx < matches.length) {
+        matchSelect.value = String(preferredMatchIdx);
+      } else {
+        let firstEmptyIdx = 0;
+        for (let i = 0; i < matches.length; i++) {
+          if (!matches[i].p1 || !matches[i].p2) {
+            firstEmptyIdx = i;
+            break;
+          }
+        }
+        matchSelect.value = String(firstEmptyIdx);
+      }
+
+      syncModalSideOptions();
+    }
+
+    function syncModalSideOptions() {
+      const rIdx = Number(document.getElementById("modalRoundSelect").value || 0);
+      const mIdx = Number(document.getElementById("modalMatchSelect").value || 0);
+      const match = (state.rounds[rIdx] && state.rounds[rIdx][mIdx]) || { p1: "", p2: "" };
+      const sideSelect = document.getElementById("modalSideSelect");
+
+      sideSelect.innerHTML = `
+        <option value="p1">ฝั่งซ้าย (ช่องที่ 1)${match.p1 ? ` — ปัจจุบัน: ${escapeHtml(match.p1)}` : " — (ว่าง)"}</option>
+        <option value="p2">ฝั่งขวา (ช่องที่ 2)${match.p2 ? ` — ปัจจุบัน: ${escapeHtml(match.p2)}` : " — (ว่าง)"}</option>
+      `;
+
+      if (!match.p2 && match.p1) {
+        sideSelect.value = "p2";
+      } else if (!match.p1) {
+        sideSelect.value = "p1";
+      }
+    }
+
+    function confirmAssignToBracket() {
+      const rIdx = Number(document.getElementById("modalRoundSelect").value || 0);
+      const mIdx = Number(document.getElementById("modalMatchSelect").value || 0);
+      const side = document.getElementById("modalSideSelect").value || "p1";
+      const match = state.rounds[rIdx] && state.rounds[rIdx][mIdx];
+      if (!match) return;
+
+      const spunPlayer = state.wheelResults.players;
+      const spunDps = state.wheelResults.dps;
+      const spunSup = state.wheelResults.sup;
+
+      if (!isDuoCharMode() && spunPlayer) {
+        if (!state.players.includes(spunPlayer)) {
+          state.players.push(spunPlayer);
+          syncWheelOrderForKey("players", false);
+        }
+        if (side === "p1") {
+          match.p1 = spunPlayer;
+          match.p1Dps = "";
+          match.p1Sup = "";
+          match.score1 = "";
+        } else {
+          match.p2 = spunPlayer;
+          match.p2Dps = "";
+          match.p2Sup = "";
+          match.score2 = "";
+        }
+      }
+
+      if (spunDps) {
+        if (!state.dps.includes(spunDps)) {
+          state.dps.push(spunDps);
+          syncWheelOrderForKey("dps", false);
+        }
+        if (side === "p1") match.p1Dps = spunDps;
+        else match.p2Dps = spunDps;
+      }
+
+      if (spunSup) {
+        if (!state.sup.includes(spunSup)) {
+          state.sup.push(spunSup);
+          syncWheelOrderForKey("sup", false);
+        }
+        if (side === "p1") match.p1Sup = spunSup;
+        else match.p2Sup = spunSup;
+      }
+
+      recomputeAllMatches();
+      renderSetupLists();
+      renderBracket();
+      drawAllWheels();
+      updatePoolNotes();
+      updateTripleSummary();
+      refreshWheelButtons();
+      closeAssignModal();
+    }
+
+    /* Bracket Logic */
+    function getAllBracketPlayersSet() {
+      const set = new Set();
+      (state.rounds || []).forEach((roundMatches) => {
+        (roundMatches || []).forEach((match) => {
+          if (match.p1) set.add(match.p1);
+          if (match.p2) set.add(match.p2);
+          if (match.winner) set.add(match.winner);
+        });
+      });
+      return set;
+    }
+
+    function sanitizeFirstRoundPlayers() {
+      const validSet = new Set(state.players);
+      const seen = new Set();
+
+      if (!state.rounds.length) return;
+      state.rounds[0].forEach((match) => {
+        if (!validSet.has(match.p1) || seen.has(match.p1)) {
+          match.p1 = "";
+          match.p1Dps = "";
+          match.p1Sup = "";
+        } else if (match.p1) {
+          seen.add(match.p1);
+        }
+
+        if (!validSet.has(match.p2) || seen.has(match.p2)) {
+          match.p2 = "";
+          match.p2Dps = "";
+          match.p2Sup = "";
+        } else if (match.p2) {
+          seen.add(match.p2);
+        }
+      });
+    }
+
+    function getUsedFirstRoundPlayers(excludeMatchIdx, excludeSide) {
+      const used = new Set();
+      if (!state.rounds.length) return used;
+
+      state.rounds[0].forEach((match, mIdx) => {
+        if (match.p1 && !(mIdx === excludeMatchIdx && excludeSide === "p1")) {
+          used.add(match.p1);
+        }
+        if (match.p2 && !(mIdx === excludeMatchIdx && excludeSide === "p2")) {
+          used.add(match.p2);
+        }
+      });
+      return used;
+    }
+
+    function getAvailablePlayersForRoundMatch(roundIdx, matchIdx, side, currentValue) {
+      const losers = getEliminatedLosersUpToRound(roundIdx);
+      const candidateSet = new Set(state.players.filter((p) => !losers.has(p)));
+      if (roundIdx > 0) {
+        (state.rounds[roundIdx - 1] || []).forEach((prevMatch) => {
+          if (prevMatch.winner) candidateSet.add(prevMatch.winner);
+          if (prevMatch.p1 && !losers.has(prevMatch.p1)) candidateSet.add(prevMatch.p1);
+          if (prevMatch.p2 && !losers.has(prevMatch.p2)) candidateSet.add(prevMatch.p2);
+        });
+      }
+      if (currentValue) candidateSet.add(currentValue);
+
+      const usedInRound = new Set();
+      (state.rounds[roundIdx] || []).forEach((m, mI) => {
+        if (m.p1 && !(mI === matchIdx && side === "p1")) usedInRound.add(m.p1);
+        if (m.p2 && !(mI === matchIdx && side === "p2")) usedInRound.add(m.p2);
+      });
+
+      return Array.from(candidateSet).filter((name) => !usedInRound.has(name) || name === currentValue);
+    }
+
+    function selectRoundPlayer(roundIdx, matchIdx, side, value) {
+      const match = state.rounds[roundIdx][matchIdx];
+      match[side] = value;
+
+      if (!value) {
+        if (side === "p1") {
+          match.p1Dps = "";
+          match.p1Sup = "";
+          match.score1 = "";
+        } else {
+          match.p2Dps = "";
+          match.p2Sup = "";
+          match.score2 = "";
+        }
+      }
+
+      if (roundIdx === 0) {
+        recomputeAllMatches();
+        renderBracket();
+      } else {
+        match.winner = determineMatchWinner(match, roundIdx, state.rounds.length);
+        recomputeFromRound(roundIdx);
+        renderBracket();
+      }
+
+      renderSetupLists();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function selectPlayerCharacter(roundIdx, matchIdx, side, role, value) {
+      const match = state.rounds[roundIdx][matchIdx];
+      if (side === "p1") {
+        if (role === "dps") match.p1Dps = value;
+        if (role === "sup") match.p1Sup = value;
+      } else {
+        if (role === "dps") match.p2Dps = value;
+        if (role === "sup") match.p2Sup = value;
+      }
+      if (roundIdx === state.rounds.length - 1) {
+        syncChampionDisplay();
+      }
+      renderSetupLists();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function updateScore(roundIdx, matchIdx, side, rawValue, inputEl) {
+      const totalRounds = state.rounds.length;
+      const fmt = getMatchFormat(roundIdx, totalRounds);
+      const match = state.rounds[roundIdx][matchIdx];
+
+      let normalized = "";
+      if (rawValue !== "") {
+        const num = Math.floor(Number(rawValue));
+        if (!Number.isNaN(num)) {
+          const clamped = Math.min(fmt.maxScore, Math.max(0, num));
+          normalized = String(clamped);
+          if (inputEl && inputEl.value !== normalized) {
+            inputEl.value = normalized;
+          }
+        }
+      }
+
+      if (side === "p1") match.score1 = normalized;
+      else match.score2 = normalized;
+
+      const changedRounds = recomputeFromRound(roundIdx);
+      syncVisualUpdates(changedRounds);
+      renderSetupLists();
+      drawAllWheels();
+      updatePoolNotes();
+      refreshWheelButtons();
+    }
+
+    function getMatchFormat(roundIdx, totalRounds) {
+      if (roundIdx === totalRounds - 1) {
+        return { label: "3 ใน 5", winTarget: 3, maxScore: 3 };
+      }
+      return { label: "2 ใน 3", winTarget: 2, maxScore: 2 };
+    }
+
+    function determineMatchWinner(match, roundIdx, totalRounds) {
+      if (!match.p1 && !match.p2) return "";
+      if (match.p1 && !match.p2 && match.score1 !== "" && Number(match.score1) > 0) return match.p1;
+      if (match.p2 && !match.p1 && match.score2 !== "" && Number(match.score2) > 0) return match.p2;
+      if (!match.p1 || !match.p2) return "";
+
+      const s1 = match.score1 === "" ? null : Number(match.score1);
+      const s2 = match.score2 === "" ? null : Number(match.score2);
+      if (s1 === null || s2 === null || s1 === s2) return "";
+
+      const { winTarget } = getMatchFormat(roundIdx, totalRounds);
+      if (s1 >= winTarget || s2 >= winTarget) {
+        return s1 > s2 ? match.p1 : match.p2;
+      }
+      return "";
+    }
+
+    function recomputeFromRound(startRoundIdx) {
+      const totalRounds = state.rounds.length;
+      const touchedRounds = new Set([startRoundIdx]);
+
+      for (let r = startRoundIdx; r < totalRounds; r++) {
+        const currentRound = state.rounds[r];
+        for (let m = 0; m < currentRound.length; m++) {
+          const match = currentRound[m];
+          match.winner = determineMatchWinner(match, r, totalRounds);
+        }
+
+        if (r < totalRounds - 1) {
+          const nextRound = state.rounds[r + 1];
+          for (let nm = 0; nm < nextRound.length; nm++) {
+            const leftMatch = currentRound[nm * 2];
+            const rightMatch = currentRound[nm * 2 + 1];
+            const nextMatch = nextRound[nm];
+
+            const shouldAutoAdv = !(r === 0 && !state.autoAdvanceRound1);
+            const newP1 = shouldAutoAdv ? (leftMatch ? leftMatch.winner : "") : nextMatch.p1;
+            const newP2 = shouldAutoAdv ? (rightMatch ? rightMatch.winner : "") : nextMatch.p2;
+
+            if (shouldAutoAdv && nextMatch.p1 !== newP1) {
+              nextMatch.p1 = newP1;
+              nextMatch.p1Dps = "";
+              nextMatch.p1Sup = "";
+              nextMatch.score1 = "";
+              touchedRounds.add(r + 1);
+            }
+            if (shouldAutoAdv && nextMatch.p2 !== newP2) {
+              nextMatch.p2 = newP2;
+              nextMatch.p2Dps = "";
+              nextMatch.p2Sup = "";
+              nextMatch.score2 = "";
+              touchedRounds.add(r + 1);
+            }
+          }
+        }
+      }
+
+      syncDuoPlayerSelector();
+      updateTripleSummary();
+      return touchedRounds;
+    }
+
+    function recomputeAllMatches() {
+      recomputeFromRound(0);
+    }
+
+    function syncVisualUpdates(touchedRounds) {
+      const totalRounds = state.rounds.length;
+
+      touchedRounds.forEach((r) => {
+        const matches = state.rounds[r];
+        matches.forEach((match, mIdx) => {
+          updateMatchCardVisual(r, mIdx, match, totalRounds);
+        });
+      });
+
+      syncChampionDisplay();
+    }
+
+    function updateMatchCardVisual(roundIdx, matchIdx, match, totalRounds) {
+      const card = document.getElementById(`match-card-${roundIdx}-${matchIdx}`);
+      if (!card) return;
+
+      const p1IsWin = Boolean(match.winner && match.winner === match.p1);
+      const p2IsWin = Boolean(match.winner && match.winner === match.p2);
+
+      const slot1 = card.querySelector(".slot-p1");
+      const slot2 = card.querySelector(".slot-p2");
+      if (slot1) slot1.classList.toggle("winner", p1IsWin);
+      if (slot2) slot2.classList.toggle("winner", p2IsWin);
+
+      const s1Input = document.getElementById(`score-input-${roundIdx}-${matchIdx}-p1`);
+      const s2Input = document.getElementById(`score-input-${roundIdx}-${matchIdx}-p2`);
+
+      if (s1Input) {
+        s1Input.disabled = !match.p1;
+        if (s1Input.value !== match.score1) s1Input.value = match.score1;
+      }
+      if (s2Input) {
+        s2Input.disabled = !match.p2;
+        if (s2Input.value !== match.score2) s2Input.value = match.score2;
+      }
+
+      setCharSelectorsDisabled(roundIdx, matchIdx, "p1", !match.p1, match.p1Dps, match.p1Sup);
+      setCharSelectorsDisabled(roundIdx, matchIdx, "p2", !match.p2, match.p2Dps, match.p2Sup);
+
+      const banner = document.getElementById(`winner-banner-${roundIdx}-${matchIdx}`);
+      if (banner) {
+        if (match.winner) {
+          banner.textContent = `ผู้ชนะ: ${match.winner} (${match.score1 || 0} - ${match.score2 || 0})`;
+        } else {
+          banner.textContent = "";
+        }
+      }
+    }
+
+    function setCharSelectorsDisabled(roundIdx, matchIdx, side, disabled, dpsVal, supVal) {
+      const dpsEl = document.getElementById(`char-dps-${roundIdx}-${matchIdx}-${side}`);
+      const supEl = document.getElementById(`char-sup-${roundIdx}-${matchIdx}-${side}`);
+      if (dpsEl) {
+        dpsEl.disabled = disabled;
+        if (dpsEl.value !== dpsVal) dpsEl.value = dpsVal;
+      }
+      if (supEl) {
+        supEl.disabled = disabled;
+        if (supEl.value !== supVal) supEl.value = supVal;
+      }
+    }
+
+    function syncChampionDisplay() {
+      const nameEl = document.getElementById("championName");
+      const picksEl = document.getElementById("championPicks");
+      if (!nameEl || !picksEl || !state.rounds.length) return;
+
+      const finalMatch = state.rounds[state.rounds.length - 1][0];
+      const championName = finalMatch && finalMatch.winner ? finalMatch.winner : "— ยังไม่มีแชมป์ —";
+      nameEl.textContent = championName;
+
+      let champDps = "";
+      let champSup = "";
+      if (finalMatch && finalMatch.winner) {
+        if (finalMatch.winner === finalMatch.p1) {
+          champDps = finalMatch.p1Dps;
+          champSup = finalMatch.p1Sup;
+        } else if (finalMatch.winner === finalMatch.p2) {
+          champDps = finalMatch.p2Dps;
+          champSup = finalMatch.p2Sup;
+        }
+      }
+
+      const pills = [];
+      if (finalMatch && finalMatch.winner && champDps) {
+        pills.push(`<span class="pill dps">ดาเมจ: ${escapeHtml(champDps)}</span>`);
+      }
+      if (finalMatch && finalMatch.winner && champSup) {
+        pills.push(`<span class="pill sup">ซัพ: ${escapeHtml(champSup)}</span>`);
+      }
+      picksEl.innerHTML = pills.join("");
+    }
+
+    function getRoundLabel(roundIdx, totalRounds) {
+      const fromTop = totalRounds - 1 - roundIdx;
+      if (fromTop === 0) return "รอบชิงแชมป์";
+      if (fromTop === 1) return "รอบรองชนะเลิศ";
+      return `รอบที่ ${roundIdx + 1}`;
+    }
+
+    function renderBracket() {
+      const root = document.getElementById("bracketRoot");
+      if (!state.rounds.length) {
+        state.rounds = buildEmptyRounds(state.bracketSize);
+      }
+
+      const totalRounds = state.rounds.length;
+      const finalMatch = state.rounds[totalRounds - 1][0];
+      const championName = finalMatch && finalMatch.winner ? finalMatch.winner : "— ยังไม่มีแชมป์ —";
+
+      let champDps = "";
+      let champSup = "";
+      if (finalMatch && finalMatch.winner) {
+        if (finalMatch.winner === finalMatch.p1) {
+          champDps = finalMatch.p1Dps;
+          champSup = finalMatch.p1Sup;
+        } else if (finalMatch.winner === finalMatch.p2) {
+          champDps = finalMatch.p2Dps;
+          champSup = finalMatch.p2Sup;
+        }
+      }
+
+      let html = `
+        <div class="champion-box">
+          <div class="champion-label">แชมป์</div>
+          <div class="champion-name" id="championName">${escapeHtml(championName)}</div>
+          <div class="champion-picks" id="championPicks">
+            ${finalMatch && finalMatch.winner && champDps ? `<span class="pill dps">ดาเมจ: ${escapeHtml(champDps)}</span>` : ""}
+            ${finalMatch && finalMatch.winner && champSup ? `<span class="pill sup">ซัพ: ${escapeHtml(champSup)}</span>` : ""}
+          </div>
+        </div>
+      `;
+
+      for (let r = totalRounds - 1; r >= 0; r--) {
+        const matches = state.rounds[r];
+        const roundName = getRoundLabel(r, totalRounds);
+        const fmt = getMatchFormat(r, totalRounds);
+
+        html += `
+          <div class="round-section">
+            <div class="round-title">${roundName} • แข่ง ${fmt.label}</div>
+            <div class="matches-row">
+        `;
+
+        matches.forEach((match, mIdx) => {
+          const p1IsWin = Boolean(match.winner && match.winner === match.p1);
+          const p2IsWin = Boolean(match.winner && match.winner === match.p2);
+          const pairClass = `pair-${mIdx % 8}`;
+
+          const p1Header = renderRoundPlayerSelect(r, mIdx, "p1", match.p1);
+          const p2Header = renderRoundPlayerSelect(r, mIdx, "p2", match.p2);
+
+          const bannerText = match.winner
+            ? `ผู้ชนะ: ${escapeHtml(match.winner)} (${escapeHtml(String(match.score1 || 0))} - ${escapeHtml(String(match.score2 || 0))})`
+            : "";
+
+          html += `
+            <div class="match-card ${pairClass}" id="match-card-${r}-${mIdx}">
+              <div class="match-head">
+                <span>คู่ที่ ${mIdx + 1}</span>
+                <span class="format-badge">${fmt.label} (แต้มถึง ${fmt.winTarget})</span>
+              </div>
+              <div class="match-pair">
+                <div class="player-slot side-p1 slot-p1 ${p1IsWin ? "winner" : ""}">
+                  ${p1Header}
+                  ${renderCharacterSelectors(r, mIdx, "p1", match.p1, match.p1Dps, match.p1Sup)}
+                  <div class="score-box">
+                    <span class="score-label">แต้มที่ได้</span>
+                    <input
+                      type="number"
+                      id="score-input-${r}-${mIdx}-p1"
+                      min="0"
+                      max="${fmt.maxScore}"
+                      class="score-input"
+                      placeholder="0"
+                      value="${escapeAttr(match.score1)}"
+                      ${!match.p1 ? "disabled" : ""}
+                      oninput="updateScore(${r}, ${mIdx}, 'p1', this.value, this)"
+                    />
+                  </div>
+                </div>
+
+                <div class="player-slot side-p2 slot-p2 ${p2IsWin ? "winner" : ""}">
+                  ${p2Header}
+                  ${renderCharacterSelectors(r, mIdx, "p2", match.p2, match.p2Dps, match.p2Sup)}
+                  <div class="score-box">
+                    <span class="score-label">แต้มที่ได้</span>
+                    <input
+                      type="number"
+                      id="score-input-${r}-${mIdx}-p2"
+                      min="0"
+                      max="${fmt.maxScore}"
+                      class="score-input"
+                      placeholder="0"
+                      value="${escapeAttr(match.score2)}"
+                      ${!match.p2 ? "disabled" : ""}
+                      oninput="updateScore(${r}, ${mIdx}, 'p2', this.value, this)"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="winner-banner" id="winner-banner-${r}-${mIdx}">${bannerText}</div>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = html;
+    }
+
+    function renderRoundPlayerSelect(roundIdx, matchIdx, side, currentValue) {
+      const placeholder = roundIdx === 0 ? "-- เลือกผู้แข่ง --" : "-- รอ/เลือกผู้แข่ง --";
+      const candidates =
+        roundIdx === 0
+          ? state.players.filter((p) => {
+              const used = getUsedFirstRoundPlayers(matchIdx, side);
+              return !(used.has(p) && p !== currentValue);
+            })
+          : getAvailablePlayersForRoundMatch(roundIdx, matchIdx, side, currentValue);
+
+      const options = [
+        `<option value="">${placeholder}</option>`,
+        ...candidates.map((player) => {
+          const selected = currentValue === player ? "selected" : "";
+          return `<option value="${escapeAttr(player)}" ${selected}>${escapeHtml(player)}</option>`;
+        })
+      ];
+
+      return `<select class="player-select" onchange="selectRoundPlayer(${roundIdx}, ${matchIdx}, '${side}', this.value)">${options.join("")}</select>`;
+    }
+
+    function renderCharacterSelectors(roundIdx, matchIdx, side, playerName, currentDps, currentSup) {
+      const disabledAttr = !playerName ? "disabled" : "";
+      const dpsOptions = [
+        `<option value="">-- เลือกดาเมจ --</option>`,
+        ...state.dps.map(
+          (d) => `<option value="${escapeAttr(d)}" ${currentDps === d ? "selected" : ""}>${escapeHtml(d)}</option>`
+        )
+      ].join("");
+
+      const supOptions = [
+        `<option value="">-- เลือกซัพพอร์ต --</option>`,
+        ...state.sup.map(
+          (s) => `<option value="${escapeAttr(s)}" ${currentSup === s ? "selected" : ""}>${escapeHtml(s)}</option>`
+        )
+      ].join("");
+
+      return `
+        <div class="char-selects">
+          <select id="char-dps-${roundIdx}-${matchIdx}-${side}" class="dps-select" ${disabledAttr} onchange="selectPlayerCharacter(${roundIdx}, ${matchIdx}, '${side}', 'dps', this.value)">${dpsOptions}</select>
+          <select id="char-sup-${roundIdx}-${matchIdx}-${side}" class="sup-select" ${disabledAttr} onchange="selectPlayerCharacter(${roundIdx}, ${matchIdx}, '${side}', 'sup', this.value)">${supOptions}</select>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Init
+    state.rounds = buildEmptyRounds(state.bracketSize);
+    syncRoundSelectors();
+    applyWheelModeLayout();
+    syncDuoPlayerSelector();
+    renderSetupLists();
+    renderBracket();
+    drawAllWheels();
+    updatePoolNotes();
+    updateTripleSummary();
+    refreshWheelButtons();
+  </script>
+</body>
+</html>
